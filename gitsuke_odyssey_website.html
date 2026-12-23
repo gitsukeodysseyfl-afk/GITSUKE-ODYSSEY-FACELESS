@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gitsuke Odyssey — gaming across PC, PlayStation and mobile.">
+  <title>Gitsuke Odyssey | Beyond the Game</title>
+  <style>
+    :root {
+      --bg: #08090c;
+      --panel: #111319;
+      --panel2: #171a22;
+      --text: #f5f5f7;
+      --muted: #a3a7b2;
+      --red: #ef233c;
+      --red2: #a80f27;
+      --line: rgba(255,255,255,.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Arial, Helvetica, sans-serif; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(8,9,12,.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 900; letter-spacing: 1.5px; font-size: 1.1rem; }
+    .brand span { color: var(--red); }
+    .navlinks { display: flex; gap: 25px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: white; }
+    .hero {
+      min-height: 590px; display: grid; align-items: center;
+      background:
+        linear-gradient(90deg, rgba(8,9,12,.98) 0%, rgba(8,9,12,.86) 48%, rgba(8,9,12,.28) 100%),
+        linear-gradient(0deg, var(--bg), transparent 30%),
+        url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=85") center/cover;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-content { max-width: 680px; padding: 90px 0; }
+    .eyebrow { color: var(--red); text-transform: uppercase; letter-spacing: 4px; font-size: .78rem; font-weight: 800; }
+    h1 { font-size: clamp(3rem, 8vw, 6.2rem); line-height: .98; margin: 18px 0; letter-spacing: -3px; }
+    h1 span { color: var(--red); }
+    .hero p { max-width: 570px; color: #d0d1d6; font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn {
+      display: inline-block; padding: 13px 22px; border-radius: 4px;
+      font-weight: 800; text-transform: uppercase; letter-spacing: .7px; font-size: .82rem;
+      transition: .2s;
+    }
+    .btn-primary { background: var(--red); color: white; }
+    .btn-primary:hover { background: #ff4057; transform: translateY(-2px); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.35); }
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,.08); }
+    section { padding: 85px 0; }
+    .section-top { margin-bottom: 32px; }
+    .section-top h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+    .section-top p { color: var(--muted); margin-top: 10px; }
+    .platforms { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .platform, .video-card, .about-box {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    }
+    .platform { padding: 28px; }
+    .platform .symbol { color: var(--red); font-size: 1.8rem; font-weight: 900; }
+    .platform h3 { margin: 12px 0 5px; font-size: 1.25rem; }
+    .platform p { color: var(--muted); font-size: .94rem; }
+    .videos { background: #0c0e13; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .video-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .video-card { overflow: hidden; }
+    .video-thumb {
+      aspect-ratio: 16/9; display: grid; place-items: center;
+      background: linear-gradient(135deg, #35101a, #151820 60%, #08090c);
+      color: white; font-size: 2rem; font-weight: 900;
+    }
+    .video-thumb span { color: var(--red); }
+    .video-info { padding: 18px; }
+    .video-info h3 { font-size: 1rem; }
+    .video-info p { color: var(--muted); font-size: .88rem; margin-top: 6px; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 35px; align-items: center; }
+    .about-copy p { color: var(--muted); margin-top: 15px; }
+    .about-box { padding: 30px; background: radial-gradient(circle at top right, rgba(239,35,60,.18), transparent 45%), var(--panel); }
+    .about-box strong { display: block; font-size: 2.3rem; color: var(--red); }
+    .about-box span { color: var(--muted); }
+    .contact { text-align: center; background: linear-gradient(180deg, #0c0e13, #10090d); }
+    .contact p { color: var(--muted); margin: 12px auto 25px; max-width: 560px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .85rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .navlinks { gap: 12px; font-size: .8rem; }
+      .platforms, .video-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero { min-height: 540px; background-position: 58% center; }
+      h1 { letter-spacing: -1.5px; }
+    }
+    @media (max-width: 440px) {
+      nav { align-items: flex-start; flex-direction: column; justify-content: center; padding: 15px 0; }
+      .navlinks { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home">GITSUKE <span>ODYSSEY</span></a>
+      <div class="navlinks">
+        <a href="#home">Home</a>
+        <a href="#games">Games</a>
+        <a href="#videos">Videos</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Welcome to the odyssey</div>
+          <h1>BEYOND<br>THE <span>GAME.</span></h1>
+          <p>One channel. Every platform. Explore gaming worlds, discover new adventures and experience unforgettable moments across PC, PlayStation and mobile.</p>
+          <div class="actions">
+            <!-- Replace the # below with your actual YouTube channel URL -->
+            <a class="btn btn-primary" href= "http://www.youtube.com/@introverconfidentimid-69Y" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            <a class="btn btn-outline" href="#about">Explore the channel</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="games">
+      <div class="container">
+        <div class="section-top">
+          <div class="eyebrow">The playground</div>
+          <h2>GAMES WITHOUT LIMITS.</h2>
+          <p>Different platforms. Different worlds. One gaming destination.</p>
+        </div>
+        <div class="platforms">
+          <article class="platform"><div class="symbol">01 / PC</div><h3>PC Gaming</h3><p>Explore the latest PC games, gameplay, challenges and experiences.</p></article>
+          <article class="platform"><div class="symbol">02 / PS5</div><h3>PlayStation</h3><p>Big adventures, console exclusives and unforgettable campaigns.</p></article>
+          <article class="platform"><div class="symbol">03 / MOB</div><h3>Mobile Gaming</h3><p>Take the action anywhere with mobile games and quick sessions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="videos" id="videos">
+      <div class="container">
+        <div class="section-top">
+          <div class="eyebrow">From the channel</div>
+          <h2>LATEST VIDEOS.</h2>
+          <p>Replace these sample cards with links and thumbnails from your own uploads.</p>
+        </div>
+        <div class="video-grid">
+          <article class="video-card">
+            <a href="http://www.youtube.com/@introverconfidentimid-69Y" target="_blank" rel="noopener">
+              <div class="video-thumb">VIDEO <span>01</span></div>
+              <div class="video-info"><h3>Your latest gameplay</h3><p>Click here to watch on YouTube.</p></div>
+            </a>
+          </article>
+          <article class="video-card">
+            <a href="http://www.youtube.com/@introverconfidentimid-69Y" target="_blank" rel="noopener">
+              <div class="video-thumb">VIDEO <span>02</span></div>
+              <div class="video-info"><h3>Your best moments</h3><p>Replace this with another upload.</p></div>
+            </a>
+          </article>
+          <article class="video-card">
+            <a href="http://www.youtube.com/@introverconfidentimid-69Y" target="_blank" rel="noopener">
+              <div class="video-thumb">VIDEO <span>03</span></div>
+              <div class="video-info"><h3>More gaming content</h3><p>Add your favourite video here.</p></div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <div class="eyebrow">Who we are</div>
+          <h2>THIS IS GITSUKE ODYSSEY.</h2>
+          <p>Gitsuke Odyssey is an independent, creator-led gaming channel focused on a wide variety of games across PC, PlayStation and mobile.</p>
+          <p>From exciting discoveries to memorable gameplay, the goal is simple: enjoy the journey and share the experience.</p>
+        </div>
+        <div class="about-box">
+          <strong>ONE CHANNEL.</strong><span>Multiple platforms, endless adventures.</span>
+          <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+          <strong>ALL GAMES.</strong><span>PC · PlayStation · Mobile</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="eyebrow">Join the journey</div>
+        <h2>READY TO PLAY?</h2>
+        <p>Subscribe to Gitsuke Odyssey and be part of the next adventure.</p>
+        <!-- Replace this URL with your actual YouTube channel URL -->
+        <a class="btn btn-primary" href="http://www.youtube.com/@introverconfidentimid-69Y" target="_blank" rel="noopener">Visit our YouTube channel ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Gitsuke Odyssey. All rights reserved.</span>
+      <span>Made for gamers, by gamers.</span>
+    </div>
+  </footer>
+</body>
+</html>
